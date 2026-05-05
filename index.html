@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Google Classroom — Guide Complet Formatrices</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(135deg, #e8f5e9 0%, #e3f2fd 50%, #fce4ec 100%);
+    min-height: 100vh;
+    color: #2d2d2d;
+  }
+
+  /* ===================== MAIN NAV ===================== */
+  .main-nav {
+    background: white;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.10);
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    display: flex;
+    overflow-x: auto;
+  }
+  .main-nav-btn {
+    flex: 1;
+    min-width: 120px;
+    padding: 16px 12px;
+    border: none;
+    background: transparent;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.83rem;
+    font-weight: 800;
+    color: #888;
+    cursor: pointer;
+    border-bottom: 4px solid transparent;
+    transition: all 0.25s;
+    white-space: nowrap;
+  }
+  .main-nav-btn.active { color: #1a73e8; border-bottom-color: #1a73e8; background: #e8f0fe; }
+  .main-nav-btn:hover:not(.active) { background: #f5f5f5; color: #333; }
+  .nav-emoji { display: block; font-size: 1.3rem; margin-bottom: 3px; }
+
+  /* ===================== PAGES ===================== */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ===================== CONNEXION PAGE (original) ===================== */
+  .connexion-wrap {
+    padding: 30px 20px;
+  }
+
+  h1 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2.4rem;
+    text-align: center;
+    color: #1565c0;
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+  }
+
+  .subtitle {
+    text-align: center;
+    color: #555;
+    font-size: 1rem;
+    margin-bottom: 30px;
+  }
+
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+
+  .progress-dot {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: #cfd8dc;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 0.85rem; color: #fff;
+    cursor: pointer; transition: all 0.3s;
+    border: 3px solid transparent;
+  }
+  .progress-dot.done { background: #43a047; }
+  .progress-dot.active { background: #1e88e5; border-color: #1565c0; transform: scale(1.15); }
+  .progress-dot.locked { background: #b0bec5; cursor: default; }
+
+  .progress-line {
+    width: 30px; height: 4px;
+    background: #cfd8dc; border-radius: 2px; transition: background 0.4s;
+  }
+  .progress-line.done { background: #43a047; }
+
+  .step-card {
+    background: #fff; border-radius: 24px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.10);
+    padding: 32px 36px; transition: all 0.4s;
+    position: relative; overflow: hidden;
+  }
+  .step-card::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 8px; height: 100%;
+    background: var(--accent); border-radius: 24px 0 0 24px;
+  }
+  .step-number { font-family: 'Fredoka One', cursive; font-size: 0.9rem; color: var(--accent); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 4px; }
+  .step-title { font-family: 'Fredoka One', cursive; font-size: 1.7rem; color: #1a1a2e; margin-bottom: 14px; }
+  .step-body { font-size: 1rem; color: #444; line-height: 1.75; margin-bottom: 20px; }
+
+  .mockscreen {
+    background: #f8faff; border: 2px solid #e3eaf5;
+    border-radius: 16px; padding: 20px 24px; margin: 18px 0; position: relative;
+  }
+  .browser-bar {
+    display: flex; align-items: center; gap: 8px; margin-bottom: 16px;
+    background: #e8edf5; border-radius: 10px; padding: 8px 14px;
+  }
+  .dot-red { width:10px;height:10px;border-radius:50%;background:#ff5f57; }
+  .dot-yellow { width:10px;height:10px;border-radius:50%;background:#febc2e; }
+  .dot-green { width:10px;height:10px;border-radius:50%;background:#28c840; }
+  .url-bar {
+    flex:1; background:#fff; border:1px solid #cdd5e0; border-radius:6px;
+    padding:4px 12px; font-size:0.85rem; color:#555; font-family:monospace;
+  }
+  .google-card {
+    background:#fff; border:1px solid #dce1ea; border-radius:12px;
+    padding:28px 24px; max-width:380px; margin:0 auto;
+  }
+  .google-logo { text-align:center; margin-bottom:12px; }
+  .google-logo span { font-size:2rem; font-weight:800; }
+  .g-blue{color:#4285F4}.g-red{color:#EA4335}.g-yellow{color:#FBBC05}.g-green{color:#34A853}
+  .google-card h3 { text-align:center; font-size:1.3rem; font-weight:700; margin-bottom:6px; }
+  .google-card p { text-align:center; font-size:0.88rem; color:#666; margin-bottom:20px; }
+  .mock-input {
+    width:100%; border:2px solid #dce1ea; border-radius:8px; padding:11px 14px;
+    font-size:0.95rem; color:#333; margin-bottom:14px; font-family:'Nunito',sans-serif;
+    outline:none; transition:border 0.2s;
+  }
+  .mock-input.focused { border-color:#4285F4; }
+  .mock-btn {
+    width:100%; background:#1a73e8; color:#fff; border:none; border-radius:8px;
+    padding:12px; font-size:1rem; font-weight:700; font-family:'Nunito',sans-serif;
+    cursor:pointer; transition:background 0.2s, transform 0.1s;
+  }
+  .mock-btn:hover { background:#1558b0; transform:scale(1.01); }
+  .classroom-card { background:#fff; border:1px solid #dce1ea; border-radius:12px; overflow:hidden; max-width:380px; margin:0 auto; }
+  .classroom-header { background:linear-gradient(135deg,#4285F4,#34A853); padding:24px 20px 16px; color:#fff; }
+  .classroom-header h4 { font-size:1.2rem; font-weight:800; }
+  .classroom-header p { font-size:0.85rem; opacity:0.85; margin-top:4px; }
+  .classroom-body { padding:16px 20px; }
+  .join-code {
+    background:#f0f4ff; border:2px dashed #4285F4; border-radius:10px;
+    padding:14px; text-align:center; font-size:1.5rem; font-weight:800;
+    letter-spacing:8px; color:#1a73e8; margin:12px 0; font-family:monospace;
+  }
+  .tip-box {
+    display:flex; align-items:flex-start; gap:12px;
+    background:#fffde7; border-left:4px solid #f9a825;
+    border-radius:0 12px 12px 0; padding:14px 18px;
+    margin:16px 0; font-size:0.93rem; color:#444;
+  }
+  .tip-icon { font-size:1.4rem; flex-shrink:0; margin-top:1px; }
+  .nav-row { display:flex; justify-content:space-between; align-items:center; margin-top:24px; gap:12px; }
+  .btn-nav { padding:12px 28px; border-radius:50px; font-size:1rem; font-weight:700; font-family:'Nunito',sans-serif; cursor:pointer; transition:all 0.2s; border:none; }
+  .btn-prev { background:#eceff1; color:#546e7a; }
+  .btn-prev:hover { background:#cfd8dc; }
+  .btn-next { background:var(--accent,#1e88e5); color:#fff; box-shadow:0 4px 14px rgba(30,136,229,0.35); }
+  .btn-next:hover { filter:brightness(1.08); transform:translateY(-1px); }
+  .btn-next:disabled { background:#b0bec5; box-shadow:none; cursor:default; }
+  .step-counter { font-size:0.88rem; color:#999; font-weight:600; }
+  #finish-banner { display:none; text-align:center; padding:20px 0 0; }
+  .finish-emoji { font-size:3.5rem; display:block; animation:bounce 0.7s infinite alternate; }
+  @keyframes bounce { from{transform:translateY(0)} to{transform:translateY(-12px)} }
+  .finish-title { font-family:'Fredoka One',cursive; font-size:2rem; color:#2e7d32; margin:12px 0 8px; }
+  .finish-sub { color:#555; font-size:1rem; margin-bottom:20px; }
+  .btn-restart {
+    background:#43a047; color:#fff; border:none; border-radius:50px;
+    padding:14px 36px; font-size:1.1rem; font-weight:700;
+    font-family:'Nunito',sans-serif; cursor:pointer;
+    box-shadow:0 4px 16px rgba(67,160,71,0.35); transition:all 0.2s;
+  }
+  .btn-restart:hover { filter:brightness(1.08); }
+  .highlight { background:#fff3e0; border-radius:6px; padding:2px 6px; font-weight:700; color:#e65100; }
+  .interactive-demo {
+    background:#f0f7ff; border-radius:14px; padding:16px 20px; margin:14px 0; border:1.5px solid #bbdefb;
+  }
+  .interactive-demo label { display:block; font-weight:700; margin-bottom:8px; color:#1565c0; font-size:0.92rem; }
+  .interactive-demo .mock-input { margin-bottom:10px; }
+  .feedback { font-size:0.9rem; font-weight:700; padding:8px 14px; border-radius:8px; display:none; }
+  .feedback.ok { background:#e8f5e9; color:#2e7d32; display:block; }
+  .feedback.ko { background:#fce4ec; color:#c62828; display:block; }
+
+  /* ===================== MODULES PAGE ===================== */
+  .modules-wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 30px 20px 60px;
+  }
+
+  .modules-hero {
+    text-align: center;
+    margin-bottom: 36px;
+  }
+  .modules-hero h2 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2rem;
+    color: #1565c0;
+    margin-bottom: 8px;
+  }
+  .modules-hero p { color: #666; font-size: 1rem; font-weight: 600; }
+
+  /* Module selector tabs */
+  .mod-tabs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+    justify-content: center;
+  }
+  .mod-tab {
+    padding: 10px 20px;
+    border-radius: 50px;
+    border: 2.5px solid #e0e0e0;
+    background: white;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: #555;
+  }
+  .mod-tab.active { border-color: var(--mc); background: var(--mc); color: white; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+  .mod-tab:hover:not(.active) { border-color: var(--mc); color: var(--mc); }
+
+  /* Module content panels */
+  .mod-panel { display: none; animation: fadeUp 0.35s both; }
+  .mod-panel.active { display: block; }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
+
+  /* Module header */
+  .mod-header {
+    border-radius: 22px;
+    padding: 28px 30px;
+    margin-bottom: 28px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+  .mod-header::after {
+    content: attr(data-emoji);
+    position: absolute;
+    right: 24px; top: 50%;
+    transform: translateY(-50%);
+    font-size: 4.5rem;
+    opacity: 0.25;
+    line-height: 1;
+  }
+  .mod-header h2 { font-family: 'Fredoka One', cursive; font-size: 1.8rem; margin-bottom: 6px; }
+  .mod-header p { opacity: 0.88; font-size: 0.97rem; font-weight: 600; }
+  .mod-meta {
+    display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px;
+  }
+  .mod-chip {
+    background: rgba(255,255,255,0.25); border-radius: 20px;
+    padding: 4px 14px; font-size: 0.82rem; font-weight: 700; backdrop-filter: blur(4px);
+  }
+
+  /* Session cards inside module */
+  .session-block {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.09);
+    margin-bottom: 22px;
+    overflow: hidden;
+  }
+  .session-toggle-header {
+    display: flex; align-items: center; gap: 14px;
+    padding: 20px 24px;
+    cursor: pointer;
+    user-select: none;
+    border-bottom: 2px solid transparent;
+    transition: background 0.2s;
+  }
+  .session-toggle-header:hover { background: #fafbff; }
+  .session-block.open .session-toggle-header { border-bottom-color: #e8eaed; }
+  .s-emoji { font-size: 1.8rem; min-width: 40px; text-align: center; }
+  .s-meta { flex: 1; }
+  .s-meta h3 { font-size: 1.05rem; font-weight: 800; color: #1a1a2e; }
+  .s-meta span { font-size: 0.82rem; color: #888; font-weight: 600; }
+  .s-arrow { font-size: 1.2rem; color: #1a73e8; transition: transform 0.3s; }
+  .session-block.open .s-arrow { transform: rotate(90deg); }
+
+  .session-content {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.5s cubic-bezier(.4,0,.2,1);
+  }
+  .session-block.open .session-content { max-height: 5000px; }
+  .session-inner { padding: 24px 28px 28px; }
+
+  /* Course content blocks */
+  .course-intro {
+    background: linear-gradient(90deg, #e8f0fe, #f0f4ff);
+    border-radius: 14px; padding: 18px 20px; margin-bottom: 20px;
+    border-left: 5px solid #1a73e8;
+    font-size: 0.97rem; line-height: 1.7; color: #333;
+  }
+  .course-intro strong { color: #1a73e8; }
+
+  .lesson-section { margin-bottom: 24px; }
+  .lesson-section-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.1rem; color: #1a1a2e;
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 8px;
+    padding-bottom: 6px;
+    border-bottom: 2px dashed #e0e0e0;
+  }
+
+  /* Info blocks */
+  .ib { border-radius: 14px; padding: 14px 18px; margin-bottom: 12px; font-size: 0.94rem; line-height: 1.7; }
+  .ib.blue   { background: #e8f0fe; border-left: 4px solid #1a73e8; }
+  .ib.green  { background: #e8f5e9; border-left: 4px solid #34a853; }
+  .ib.yellow { background: #fff8e1; border-left: 4px solid #fbbc04; }
+  .ib.red    { background: #fce4ec; border-left: 4px solid #ea4335; }
+  .ib.purple { background: #f3e5f5; border-left: 4px solid #9c27b0; }
+  .ib.gray   { background: #f5f5f5; border-left: 4px solid #9e9e9e; }
+  .ib-title { font-weight: 800; font-size: 0.84rem; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+  .ib ul { padding-left: 20px; margin-top: 6px; }
+  .ib ul li { margin-bottom: 5px; }
+
+  /* Step list (numbered) */
+  .step-list { list-style: none; padding: 0; }
+  .step-list li {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 12px 16px; background: #f8f9fa; border-radius: 12px;
+    margin-bottom: 10px; font-size: 0.94rem; line-height: 1.6;
+  }
+  .step-list .sn {
+    min-width: 30px; height: 30px; border-radius: 50%;
+    background: #1a73e8; color: white;
+    font-weight: 800; font-size: 0.88rem;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 1px;
+  }
+
+  /* Screen mockup inside course */
+  .screen-demo {
+    background: #f8faff; border: 2px solid #e0e8f5; border-radius: 16px;
+    padding: 16px 20px; margin: 14px 0; font-family: monospace; font-size: 0.88rem;
+    line-height: 1.7; color: #333;
+  }
+  .screen-demo .url-line { color: #1a73e8; font-weight: bold; font-size: 0.95rem; }
+  .screen-demo .btn-demo {
+    display: inline-block; background: #1a73e8; color: white;
+    border-radius: 8px; padding: 4px 14px; font-size: 0.85rem;
+    font-family: 'Nunito', sans-serif; font-weight: 700; margin-top: 4px;
+  }
+  .screen-demo .btn-green { background: #34a853; }
+
+  /* Hints */
+  .hint-zone { margin-top: 20px; }
+  .hint-zone-title { font-weight: 800; font-size: 0.9rem; color: #e8710a; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+  .hint-item { background: #fff3e0; border: 2px dashed #ffb74d; border-radius: 12px; margin-bottom: 10px; overflow: hidden; }
+  .hint-btn { width: 100%; background: none; border: none; padding: 12px 16px; display: flex; align-items: center; gap: 10px; cursor: pointer; font-family: 'Nunito', sans-serif; font-size: 0.9rem; font-weight: 700; color: #e8710a; text-align: left; }
+  .hint-btn:hover { background: #ffe0b2; }
+  .hint-arrow { margin-left: auto; transition: transform 0.3s; font-size: 0.8rem; }
+  .hint-body { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; padding: 0 16px; font-size: 0.9rem; line-height: 1.65; color: #7c4700; }
+  .hint-item.open .hint-body { max-height: 400px; padding: 0 16px 14px; }
+  .hint-item.open .hint-arrow { transform: rotate(90deg); }
+
+  /* Corrigé */
+  .corrige-btn {
+    display: flex; align-items: center; gap: 8px;
+    background: none; border: 2.5px solid #34a853; color: #34a853;
+    border-radius: 12px; padding: 10px 18px;
+    font-family: 'Nunito', sans-serif; font-size: 0.9rem; font-weight: 800;
+    cursor: pointer; transition: all 0.2s; margin-bottom: 10px;
+  }
+  .corrige-btn:hover { background: #e8f5e9; }
+  .corrige-content {
+    background: #e8f5e9; border: 2px solid #a5d6a7; border-radius: 14px;
+    padding: 16px 18px; font-size: 0.92rem; line-height: 1.7; color: #1b5e20;
+    display: none;
+  }
+  .corrige-content.show { display: block; animation: fadeUp 0.3s both; }
+  .corrige-content ul { padding-left: 20px; margin-top: 6px; }
+  .corrige-content ul li { margin-bottom: 5px; }
+
+  /* Mini quiz inside session */
+  .mini-quiz { background: #f0f4ff; border-radius: 16px; padding: 20px; margin-top: 18px; }
+  .mq-title { font-weight: 800; font-size: 0.95rem; color: #1a73e8; margin-bottom: 16px; }
+  .mq-item { margin-bottom: 20px; }
+  .mq-q { font-weight: 700; font-size: 0.93rem; margin-bottom: 8px; color: #1a1a2e; }
+  .mq-opts { display: flex; flex-direction: column; gap: 8px; }
+  .mq-opt {
+    padding: 10px 16px; border: 2px solid #dde3f0; border-radius: 10px;
+    background: white; cursor: pointer; font-family: 'Nunito', sans-serif;
+    font-size: 0.9rem; font-weight: 700; color: #333; text-align: left; transition: all 0.15s;
+  }
+  .mq-opt:hover:not(:disabled) { border-color: #1a73e8; background: #e8f0fe; color: #1a73e8; }
+  .mq-opt.mq-ok { border-color: #34a853; background: #e8f5e9; color: #1b5e20; }
+  .mq-opt.mq-ko { border-color: #ea4335; background: #fce4ec; color: #b71c1c; }
+  .mq-fb { font-size: 0.87rem; font-weight: 700; padding: 7px 12px; border-radius: 8px; display: none; margin-top: 6px; }
+  .mq-fb.show { display: block; }
+  .mq-fb.ok { background: #e8f5e9; color: #2e7d32; }
+  .mq-fb.ko { background: #fce4ec; color: #c62828; }
+
+  /* Done badge */
+  .done-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #34a853; color: white; border-radius: 20px;
+    padding: 7px 18px; font-size: 0.88rem; font-weight: 800;
+    margin-top: 16px; opacity: 0; transition: opacity 0.4s;
+  }
+  .done-badge.visible { opacity: 1; animation: popIn 0.5s both; }
+  @keyframes popIn { 0%{transform:scale(.7);opacity:0} 70%{transform:scale(1.07)} 100%{transform:scale(1);opacity:1} }
+
+  .mark-done-btn {
+    margin-top: 14px; background: #34a853; color: white; border: none;
+    border-radius: 12px; padding: 11px 24px;
+    font-family: 'Nunito', sans-serif; font-size: 0.93rem; font-weight: 800;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .mark-done-btn:hover { background: #2e7d32; transform: translateY(-2px); }
+  .mark-done-btn.finale { background: linear-gradient(90deg,#fbbc04,#e8710a); }
+
+  /* Global progress bar */
+  .gp-bar-wrap { background: white; border-radius: 20px; padding: 20px 24px; box-shadow: 0 6px 24px rgba(0,0,0,0.09); margin-bottom: 28px; }
+  .gp-bar-wrap h3 { font-family: 'Fredoka One', cursive; font-size: 1.1rem; color: #1a73e8; margin-bottom: 12px; }
+  .gp-track { background: #e0e0e0; border-radius: 10px; height: 14px; overflow: hidden; margin-bottom: 8px; }
+  .gp-fill { height: 100%; background: linear-gradient(90deg,#1a73e8,#34a853); border-radius: 10px; transition: width 0.6s cubic-bezier(.4,0,.2,1); width: 0%; }
+  .gp-labels { display: flex; justify-content: space-between; font-size: 0.82rem; color: #888; font-weight: 700; }
+  .gp-dots { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .gp-dot { background: #f0f4ff; border-radius: 8px; padding: 5px 11px; font-size: 0.78rem; font-weight: 800; color: #888; transition: all 0.3s; }
+  .gp-dot.done { background: #34a853; color: white; }
+
+  /* Pedagogical "theory" box */
+  .theory-box {
+    background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+    color: white;
+    border-radius: 16px;
+    padding: 20px 22px;
+    margin-bottom: 16px;
+    font-size: 0.93rem;
+    line-height: 1.7;
+  }
+  .theory-box h4 { font-family: 'Fredoka One', cursive; font-size: 1.15rem; margin-bottom: 10px; opacity: 0.95; }
+  .theory-box p { opacity: 0.88; }
+  .theory-box ul { padding-left: 20px; margin-top: 8px; opacity: 0.88; }
+  .theory-box ul li { margin-bottom: 5px; }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .step-card { padding: 22px 18px; }
+    .session-inner { padding: 18px 16px 22px; }
+    .mod-header { padding: 22px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- MAIN NAVIGATION -->
+<nav class="main-nav">
+  <button class="main-nav-btn active" onclick="showPage('connexion',this)">
+    <span class="nav-emoji">🔑</span> Se Connecter
+  </button>
+  <button class="main-nav-btn" onclick="showPage('modules',this)">
+    <span class="nav-emoji">🌱</span> Parcours Formation
+  </button>
+</nav>
+
+<!-- ========================= PAGE 1 : CONNEXION (original) ========================= -->
+<div id="page-connexion" class="page active">
+  <div class="connexion-wrap">
+    <div class="container">
+      <h1>🎒 Google Classroom</h1>
+      <p class="subtitle">Guide interactif — Apprends à te connecter étape par étape !</p>
+      <div class="progress-wrap" id="progress-wrap"></div>
+      <div class="step-card" id="step-card" style="--accent: #1e88e5;">
+        <div id="steps-container"></div>
+        <div id="finish-banner">
+          <span class="finish-emoji">🎉</span>
+          <p class="finish-title">Bravo, tu es connectée !</p>
+          <p class="finish-sub">Tu sais maintenant comment accéder à Google Classroom. C'est parti pour apprendre !</p>
+          <button class="btn-restart" onclick="restart()">🔄 Recommencer depuis le début</button>
+        </div>
+        <div class="nav-row" id="nav-row">
+          <button class="btn-nav btn-prev" id="btn-prev" onclick="prevStep()">← Précédent</button>
+          <span class="step-counter" id="step-counter"></span>
+          <button class="btn-nav btn-next" id="btn-next" onclick="nextStep()">Suivant →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========================= PAGE 2 : MODULES ========================= -->
+<div id="page-modules" class="page">
+  <div class="modules-wrap">
+
+    <div class="modules-hero">
+      <h2>🌱 Parcours Formatrices Numériques</h2>
+      <p>4 modules · 8 séances · cours complets avec indices &amp; corrigés</p>
+    </div>
+
+    <!-- Progression globale -->
+    <div class="gp-bar-wrap">
+      <h3>📊 Ma progression</h3>
+      <div class="gp-track"><div class="gp-fill" id="gp-fill"></div></div>
+      <div class="gp-labels"><span id="gp-left">0 / 8 séances terminées</span><span id="gp-right">0%</span></div>
+      <div class="gp-dots" id="gp-dots"></div>
+    </div>
+
+    <!-- Module tabs -->
+    <div class="mod-tabs">
+      <button class="mod-tab active" style="--mc:#34a853" onclick="showMod('mod1',this)">🌱 Module 1<br><small>Créer &amp; Structurer</small></button>
+      <button class="mod-tab" style="--mc:#fbbc04" onclick="showMod('mod2',this)">☀️ Module 2<br><small>Quiz &amp; Gamification</small></button>
+      <button class="mod-tab" style="--mc:#1a73e8" onclick="showMod('mod3',this)">📊 Module 3<br><small>Corriger &amp; Évaluer</small></button>
+      <button class="mod-tab" style="--mc:#e91e63" onclick="showMod('mod4',this)">🏆 Module 4<br><small>Comm. &amp; Finale</small></button>
+    </div>
+
+    <!-- ===== MODULE 1 ===== -->
+    <div class="mod-panel active" id="mod1">
+      <div class="mod-header" data-emoji="🌱" style="background:linear-gradient(135deg,#1e8e3e,#34a853)">
+        <h2>MODULE 1 — Créer &amp; Structurer sa Classroom</h2>
+        <p>Poser les bases de votre espace d'apprentissage numérique</p>
+        <div class="mod-meta">
+          <span class="mod-chip">📅 2 séances</span>
+          <span class="mod-chip">⏱ ~2h</span>
+          <span class="mod-chip">🎯 Niveau débutant</span>
+        </div>
+      </div>
+
+      <!-- COURS MODULE 1 -->
+      <div class="ib blue" style="margin-bottom:22px">
+        <div class="ib-title">📖 Cours — Qu'est-ce que Google Classroom ?</div>
+        <p>Google Classroom est une <strong>plateforme gratuite</strong> qui permet à une formatrice de créer un espace numérique où elle peut partager des ressources, donner des devoirs, communiquer avec ses apprenantes et suivre leur progression. C'est comme une <strong>salle de classe virtuelle</strong>, accessible depuis n'importe quel appareil connecté à internet.</p>
+        <br><p>Pour les formatrices agricoles, c'est l'outil idéal : vos apprenantes peuvent accéder aux cours depuis leur exploitation, à n'importe quelle heure, sans imprimer un seul document.</p>
+      </div>
+
+      <!-- SESSION 1 -->
+      <div class="session-block" id="sb-1">
+        <div class="session-toggle-header" onclick="toggleSession('sb-1')">
+          <div class="s-emoji">🌱</div>
+          <div class="s-meta">
+            <h3>Séance 1 — Créer sa Classroom</h3>
+            <span>Créer et personnaliser votre premier espace de formation</span>
+          </div>
+          <span class="s-arrow">▶</span>
+        </div>
+        <div class="session-content"><div class="session-inner">
+
+          <div class="theory-box">
+            <h4>🎓 Pourquoi créer sa propre Classroom ?</h4>
+            <p>Avoir sa propre Classroom, c'est avoir <strong>son propre espace professionnel</strong> sur internet. Vos apprenantes peuvent s'y retrouver à tout moment, retrouver les ressources partagées, rendre leurs travaux et suivre leur avancement. C'est votre vitrine de formatrice numérique !</p>
+          </div>
+
+          <div class="lesson-section">
+            <div class="lesson-section-title">🎯 Objectif de la séance</div>
+            <div class="ib blue"><div class="ib-title">Ce que vous saurez faire à la fin</div>Créer votre première Classroom, lui donner un nom professionnel, une description claire et une bannière personnalisée.</div>
+          </div>
+
+          <div class="lesson-section">
+            <div class="lesson-section-title">🧩 Cours — Étapes pas à pas</div>
+            <ul class="step-list">
+              <li><span class="sn">1</span><div>Allez sur <strong><a href="https://classroom.google.com" target="_blank" style="color:#1a73e8">classroom.google.com</a></strong> et connectez-vous avec votre compte Google.</div></li>
+              <li><span class="sn">2</span><div>En haut à droite, cliquez sur le <strong>"+" (plus)</strong>. Un menu apparaît : choisissez <strong>"Créer un cours"</strong>.</div></li>
+              <li><span class="sn">3</span><div>Remplissez le formulaire : <br>• <strong>Nom du cours</strong> : le nom de votre formation (ex: "Formation Numérique Agricole 2025")<br>• <strong>Section</strong> : optionnel, peut indiquer le groupe (ex: "Groupe A")<br>• <strong>Matière</strong> : votre domaine (ex: "Agriculture", "Élevage")<br>• <strong>Salle</strong> : optionnel</div></li>
+              <li><span class="sn">4</span><div>Cliquez sur <strong>"Créer"</strong>. Votre Classroom est née ! 🎉</div></li>
+              <li><span class="sn">5</span><div>Pour ajouter une <strong>description</strong> : icône ⚙️ (Paramètres) en haut à droite → champ "Description" → rédigez 2-3 phrases présentant votre formation.</div></li>
+              <li><span class="sn">6</span><div>Pour changer la <strong>bannière</strong> : sur la page d'accueil de votre cours, regardez l'image en haut. Cliquez sur <strong>"Sélectionner un thème"</strong> (bas droit de l'image) pour choisir dans la galerie, ou <strong>"Importer une photo"</strong> pour mettre une photo de votre exploitation.</div></li>
+            </ul>
+          </div>
+
+          <div class="lesson-section">
+            <div class="lesson-section-title">📝 Exercice pratique</div>
+            <div class="ib yellow">
+              <div class="ib-title">À vous de jouer !</div>
+              Créez votre Classroom avec :
+              <ul>
+                <li>Le <strong>nom de votre exploitation</strong> ou de votre formation</li>
+                <li>Une <strong>description</strong> de 2-3 phrases qui explique l'objectif</li>
+                <li>Une <strong>bannière</strong> : photo de votre domaine ou image agricole de la bibliothèque</li>
+              </ul>
+            </div>
+            <div class="ib green"><div class="ib-title">📤 Livrable à rendre</div>Collez le lien de votre Classroom dans le commentaire de la séance sur la Classroom de la formatrice.</div>
+            <div class="ib red"><div class="ib-title">🎯 Mission terrain</div>Faites découvrir votre Classroom à une personne (collègue, famille, voisin). Observez sa réaction et notez une question qu'elle vous pose.</div>
+          </div>
+
+          <div class="hint-zone">
+            <div class="hint-zone-title">💡 Indices — Clique pour découvrir</div>
+            <div class="hint-item">
+              <button class="hint-btn" onclick="toggleHint(this)"><span>🔎 Je ne vois pas le bouton "+" pour créer un cours</span><span class="hint-arrow">▶</span></button>
+              <div class="hint-body">Le "+" se trouve tout en haut à droite de la page d'accueil de Classroom, à côté de votre photo de profil. Si vous ne le voyez pas, vérifiez que vous êtes connectée avec un compte Google valide. Si vous avez un compte "élève" limité par un établissement, il ne permettra pas de créer des cours.</div>
+            </div>
+            <div class="hint-item">
+              <button class="hint-btn" onclick="toggleHint(this)"><span>🔎 Comment mettre ma propre photo en bannière ?</span><span class="hint-arrow">▶</span></button>
+              <div class="hint-body">Sur la page de votre cours, regardez l'image de couverture en haut. En survolant avec la souris, vous verrez apparaître un bouton en bas à droite : <strong>"Sélectionner un thème"</strong> ou <strong>"Importer une photo"</strong>. Choisissez "Importer une photo" puis sélectionnez une image depuis votre ordinateur ou téléphone.</div>
+            </div>
+            <div class="hint-item">
+              <button class="hint-btn" onclick="toggleHint(this)"><span>🔎 Où se trouve la description du cours ?</span><span class="hint-arrow">▶</span></button>
+              <div class="hint-body">Dans votre cours, cliquez sur l'icône ⚙️ (engrenage) en haut à droite. Une page "Paramètres" s'ouvre. Descendez jusqu'à voir le champ <strong>"Description"</strong>. Rédigez votre texte et cliquez sur "Enregistrer".</div>
+            </div>
+          </div>
+
+          <div class="lesson-section" style="margin-top:20px">
+            <button class="corrige-btn" onclick="toggleCorrige(this)">✅ Voir le corrigé</button>
+            <div class="corrige-content">
+              <strong>✅ Exemple de Classroom bien configurée :</strong>
+              <ul>
+                <li>📌 <strong>Nom :</strong> "Formation Numérique — Ferme Les Oliviers 2025"</li>
+                <li>📌 <strong>Description :</strong> "Bienvenue dans notre espace de formation ! Ici, vous trouverez toutes les ressources, devoirs et échanges de notre formation numérique agricole. Durée : 8 séances. Formatrice : [Prénom NOM]."</li>
+                <li>📌 <strong>Bannière :</strong> une photo de vos champs, de vos animaux, ou de votre logo — quelque chose qui vous ressemble !</li>
+                <li>🌟 <strong>Astuce bonus :</strong> activez les commentaires du flux (Paramètres ⚙️) pour que vos apprenantes puissent poster des messages de présentation !</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="done-badge" id="done-sb-1">🏆 Séance 1 terminée !</div><br>
+          <button class="mark-done-btn" onclick="markDone('sb-1',1)">✔ Marquer comme terminée</button>
+        </div></div>
+      </div>
+
+      <!-- SESSION 2 -->
+      <div class="session-block" id="sb-2">
+        <div class="session-toggle-header" onclick="toggleSession('sb-2')">
+          <div class="s-emoji">🌿</div>
+          <div class="s-meta">
+            <h3>Séance 2 — Structurer sa Classroom</h3>
+            <span>Organiser avec des rubriques, une annonce et un premier devoir</span>
+          </div>
+          <span class="s-arrow">▶</span>
+        </div>
+        <div class="session-content"><div class="session-inner">
+
+          <div class="theory-box">
+            <h4>🎓 Pourquoi organiser en rubriques ?</h4>
+            <p>Sans organisation, vos apprenantes se perdent facilement dans les contenus. Les <strong>rubriques</strong> sont comme des dossiers ou des chapitres de livre : elles permettent à chacune de savoir exactement où se trouve chaque ressource. Une bonne organisation = moins de questions = plus d'autonomie !</p>
+          </div>
+
+          <div class="lesson-section">
+            <div class="lesson-section-title">🎯 Objectif</div>
+            <div class="ib blue"><div class="ib-title">À la fin de cette séance</div>Votre Classroom est organisée en 3 rubriques, avec une annonce de bienvenue et un premier devoir publié.</div>
+          </div>
+
+          <div class="lesson-section">
+            <div class="lesson-section-title">🧩 Cours — Créer des rubriques</div>
+            <ul class="step-list">
+              <li><span class="sn">1</span><div>Dans votre cours, cliquez sur l'onglet <strong>"Travaux des élèves"</strong> (en haut de la page).</div></li>
+              <li><span class="sn">2</span><div>Cliquez sur le bouton bleu <strong>"Créer"</strong> → dans le menu, choisissez <strong>"Rubrique"</strong>.</div></li>
+              <li><span class="sn">3</span><div>Tapez le nom : <strong>🌸 Bienvenue</strong> → Créer. Recommencez pour <strong>📚 Ressources</strong> et <strong>✏️ Activités</strong>.</div></li>
+            </ul>
+            <div class="ib gray" style="margin-top:12px"><div class="ib-title">💡 Conseil d'organisation</div>
+              <ul>
+                <li><strong>🌸 Bienvenue</strong> : votre annonce d'accueil, la présentation de la formation</li>
+                <li><strong>📚 Ressources</strong> : fiches, vidéos, liens utiles, documents de cours</li>
+                <li><strong>✏️ Activités</strong> : devoirs, exercices, quiz à rendre</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="lesson-section">
+            <div class="lesson-section-title">🧩 Cours — Créer une annonce de bienvenue</div>
+            <ul class="step-list">
+              <li><span class="sn">1</span><div>Toujours dans "Travaux des élèves" → <strong>"Créer"</strong> → <strong>"Support de cours"</strong>.</div></li>
+              <li><span class="sn">2</span><div>Titre : "🌸 Bienvenue dans notre formation !"</div></li>
+              <li><span class="sn">3</span><div>Dans la description, rédigez votre message d'accueil (voir corrigé pour un exemple).</div></li>
+              <li><span class="sn">4</span><div>En bas : sélectionnez la rubrique <strong>"🌸 Bienvenue"</strong>.</div></li>
+              <li><span class="sn">5</span><div>Cliquez sur <strong>"Publier"</strong>.</div></li>
+            </ul>
+          </div>
+
+          <div class="lesson-section">
+            <div class="lesson-section-title">🧩 Cours — Créer un premier devoir</div>
+            <ul class="step-list">
+              <li><span class="sn">1</span><div>"Travaux des élèves" → <strong>"Créer"</strong> → <strong>"Devoir"</strong>.</div></li>
+              <li><span class="sn">2</span><div>Titre : "✏️ Présentation — Qui êtes-vous ?"</div></li>
+              <li><span class="sn">3</span><div>Consigne : "Présentez-vous en 3-5 phrases : votre prénom, votre activité agricole, et ce que vous espérez apprendre dans cette formation."</div></li>
+              <li><span class="sn">4</span><div>Sélectionnez la rubrique <strong>"✏️ Activités"</strong>. Ajoutez une date limite si vous le souhaitez.</div></li>
+              <li><span class="sn">5</span><div>Cliquez sur <strong>"Assigner"</strong> pour publier.</div></li>
+            </ul>
+          </div>
+
+          <div class="ib yellow"><div class="ib-title">📝 Exercice</div>Créer vos 3 rubriques + 1 annonce de bienvenue + 1 devoir de présentation.</div>
+          <div class="ib green"><div class="ib-title">📤 Livrable</div>Partagez une capture d'écran montrant vos 3 rubriques visibles.</div>
+          <div class="ib red"><div class="ib-title">🎯 Mission</div>Testez votre consigne : demandez à une personne non-experte de la lire et expliquez si elle comprend immédiatement ce qu'il faut faire.</div>
+
+          <div class="hint-zone">
+            <div class="hint-zone-title">💡 Indices</div>
+            <div class="hint-item">
+              <button class="hint-btn" onclick="toggleHint(this)"><span>🔎 Je ne trouve pas "Rubrique" dans le menu Créer</span><span class="hint-arrow">▶</span></button>
+              <div class="hint-body">Dans "Travaux des élèves", cliquez sur le bouton bleu "Créer". Un menu déroulant apparaît avec : Devoir, Devoir (quiz), Question, Support de cours… Faites défiler jusqu'en bas : vous trouverez <strong>Rubrique</strong> tout en bas de la liste.</div>
+            </div>
+            <div class="hint-item">
+              <button class="hint-btn" onclick="toggleHint(this)"><span>🔎 Comment réorganiser mes rubriques ?</span><span class="hint-arrow">▶</span></button>
+              <div class="hint-body">Cliquez sur les <strong>3 petits points ⋮</strong> à côté du nom de la rubrique → "Déplacer vers le haut" ou "Déplacer vers le bas". Vous pouvez aussi glisser-déposer les rubriques avec votre souris en cliquant sur les 6 points (⠿) à gauche.</div>
+            </div>
+            <div class="hint-item">
+              <button class="hint-btn" onclick="toggleHint(this)"><span>🔎 Comment écrire une consigne de devoir efficace ?</span><span class="hint-arrow">▶</span></button>
+              <div class="hint-body">Une bonne consigne contient :<br>• <strong>1 verbe d'action clair</strong> ("Rédigez", "Prenez une photo", "Répondez")<br>• <strong>La quantité attendue</strong> ("3-5 phrases", "1 paragraphe")<br>• <strong>Le contenu exact</strong> à traiter<br>• Éventuellement : le <strong>format de rendu</strong> (texte, photo, document)<br><br>❌ Mauvaise consigne : "Parlez de vous."<br>✅ Bonne consigne : "Rédigez 3 à 5 phrases pour vous présenter : votre prénom, votre activité, et ce que vous espérez apprendre ici."</div>
+            </div>
+          </div>
+
+          <div style="margin-top:20px">
+            <button class="corrige-btn" onclick="toggleCorrige(this)">✅ Voir le corrigé</button>
+            <div class="corrige-content">
+              <strong>✅ Exemple d'annonce de bienvenue :</strong><br><br>
+              "Bonjour à toutes et bienvenue dans notre Classroom ! 🌱<br>Je suis [Prénom], votre formatrice pour cette aventure numérique.<br>Cette formation de 8 séances vous permettra de créer et animer votre propre espace de formation en ligne.<br>Votre premier devoir est ci-dessous — n'hésitez pas à vous présenter, nous sommes là pour apprendre ensemble dans la bonne humeur !"<br><br>
+              <strong>✅ Règle pédagogique fondamentale :</strong>
+              <ul>
+                <li>1 consigne = 1 action = 1 résultat attendu</li>
+                <li>Ne pas donner plus de 3 choses à faire dans un même devoir pour les débutantes</li>
+                <li>Toujours préciser : quoi faire, combien, et comment rendre</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="done-badge" id="done-sb-2">🏆 Séance 2 terminée !</div><br>
+          <button class="mark-done-btn" onclick="markDone('sb-2',2)">✔ Marquer comme terminée</button>
+        </div></div>
+      </div>
+    </div><!-- end mod1 -->
+
+    <!-- ===== MODULE 2 ===== -->
+    <div class="mod-panel" id="mod2">
+      <div class="mod-header" data-emoji="☀️" style="background:linear-gradient(135deg,#f57f17,#fbc02d)">
+        <h2>MODULE 2 — Quiz &amp; Gamification</h2>
+        <p>Créer des évaluations interactives et motiver avec des niveaux progressifs</p>
+        <div class="mod-meta">
+          <span class="mod-chip">📅 2 séances</span>
+          <span class="mod-chip">⏱ ~2h</span>
+          <span class="mod-chip">🎯 Niveau intermédiaire</span>
+        </div>
+      </div>
+
+      <div class="ib yellow" style="margin-bottom:22px">
+        <div class="ib-title">📖 Cours — Pourquoi les quiz et la gamification ?</div>
+        <p>Un quiz n'est pas seulement un outil d'évaluation — c'est aussi un <strong>outil d'apprentissage</strong>. En répondant à des questions, les apprenantes consolident leurs connaissances. La <strong>gamification</strong> (utilisation des mécanismes du jeu : niveaux, défis, récompenses) augmente la motivation et l'engagement. Des apprenantes motivées apprennent mieux !</p>
+      </div>
+
+      <!-- SESSION 3 -->
+      <div class="session-block" id="sb-3">
+        <div class="session-toggle-header" onclick="toggleSession('sb-3')">
+          <div class="s-emoji">☀️</div>
+          <div class="s-meta">
+            <h3>Séance 3 — Créer un Quiz interactif</h3>
+            <span>Google Forms en mode Quiz + liaison avec Classroom</span>
+          </div>
+          <span class="s-arrow">▶</span>
+        </div>
+        <div class="session-content"><div class="session-inner">
+
+          <div class="theory-box">
+            <h4>🎓 Google Forms + mode Quiz : le duo parfait</h4>
+            <p>Google Forms permet de créer des formulaires. En activant le <strong>mode Quiz</strong>, chaque question devient auto-corrigée : Classroom note automatiquement les réponses et envoie un score à chaque apprenante. Vous économisez un temps précieux de correction !</p>
+          </div>
+
+          <div class="ib blue"><div class="ib-title">🎯 Objectif</div>Créer un quiz de 5 questions dans Google Forms, l'activer en mode Quiz et le lier à Classroom.</div>
+
+          <div class="lesson-section">
+            <div class="lesson-section-title">🧩 Cours — Créer un quiz dans Google Forms</div>
+            <ul class="step-list">
+              <li><span class="sn">1</span><div>Allez sur <strong><a href="https://forms.google.com" target="_blank" style="color:#1a73e8">forms.google.com</a></strong> → cliquez sur <strong>"+"</strong> pour créer un nouveau formulaire.</div></li>
+              <li><span class="sn">2</span><div>Donnez un titre à votre quiz, ex : "Quiz — Les bases de Google Classroom 🌱"</div></li>
+              <li><span class="sn">3</span><div>Activez le <strong>mode Quiz</strong> : cliquez sur ⚙️ (Paramètres) → onglet <strong>"Quizzes"</strong> → activez <strong>"Transformer en quiz"</strong>.</div></li>
+              <li><span class="sn">4</span><div>Choisissez quand afficher les résultats : <strong>"Immédiatement après l'envoi"</strong> (recommandé pour les exercices d'entraînement).</div></li>
+              <li><span class="sn">5</span><div>Ajoutez vos <strong>5 questions</strong> (voir types ci-dessous).</div></li>
+              <li><span class="sn">6</span><div>Pour chaque question : indiquez la <strong>bonne réponse</strong> et ajoutez un <strong>feedback</strong> (explication).</div></li>
+            </ul>
+          </div>
+
+          <div class="lesson-section">
+            <div class="lesson-section-title">📚 Cours — Les types de questions</div>
+            <div class="screen-demo">
+              <strong>Choix multiple</strong> → une seule bonne réponse parmi plusieurs options<br>
+              Exemple : "Google Classroom sert à : A) Envoyer des SMS  B) Gérer une formation ✅  C) Faire des appels"<br><br>
+              <strong>Cases à cocher</strong> → plusieurs bonnes réponses possibles<br>
+              Exemple : "Quels outils fait partie de Google ? Gmail ✅ / Classroom ✅ / Instagram"<br><br>
+              <strong>Vrai / Faux</strong> → idéal pour tester des notions simples<br>
+              Exemple : "On peut programmer un devoir à l'avance → Vrai ✅ / Faux"<br><br>
+              <strong>Réponse courte</strong> → l'apprenante tape une réponse libre<br>
+              Exemple : "Pourquoi organiser son cours en rubriques ?" (non auto-corrigé)
+            </div>
+          </div>
+
+          <div class="lesson-section">
+            <div class="lesson-section-title">🧩 Cours — Lier le quiz à Classroom</div>
+            <ul class="step-list">
+              <li><span class="sn">1</span><div>Dans Classroom → <strong>"Travaux des élèves"</strong> → <strong>"Créer"</strong> → <strong>"Devoir (quiz)"</strong>.</div></li>
+              <li><span class="sn">2</span><div>Classroom crée automatiquement un Forms vide, OU cliquez sur l'icône Drive 📁 pour sélectionner votre Forms existant.</div></li>
+              <li><span class="sn">3</span><div>Ajoutez le titre, la consigne, sélectionnez la rubrique <strong>"✏️ Activités"</strong> et cliquez sur <strong>"Assigner"</strong>.</div></li>
+            </ul>
+          </div>
+
+          <!-- Mini quiz intégré -->
+          <div class="mini-quiz">
+            <div class="mq-title">🧪 Testez-vous — Quiz de la séance</div>
+            <div class="mq-item">
+              <div class="mq-q">1. Google Classroom sert à :</div>
+              <div class="mq-opts">
+                <button class="mq-opt" onclick="mqAnswer(this,'ko','mfq1')">Envoyer des SMS</button>
+                <button class="mq-opt" onclick="mqAnswer(this,'ok','mfq1')">Gérer une formation en ligne ✅</button>
+                <button class="mq-opt" onclick="mqAnswer(this,'ko','mfq1')">Faire des appels téléphoniques</button>
+              </div>
+              <div class="mq-fb" id="mfq1"></div>
+            </div>
+            <div class="mq-item">
+              <div class="mq-q">2. Où créer un devoir dans Classroom ?</div>
+              <div class="mq-opts">
+                <button class="mq-opt" onclick="mqAnswer(this,'ko','mfq2')">Dans Gmail</button>
+                <button class="mq-opt" onclick="mqAnswer(this,'ok','mfq2')">Travaux des élèves → Créer ✅</button>
+                <button class="mq-opt" onclick="mqAnswer(this,'ko','mfq2')">Dans YouTube</button>
+              </div>
+              <div class="mq-fb" id="mfq2"></div>
+            </div>
+            <div class="mq-item">
+              <div class="mq-q">3. Vrai ou Faux : On peut programmer un devoir à l'avance ?</div>
+              <div class="mq-opts">
+                <button class="mq-opt" onclick="mqAnswer(this,'ok','mfq3')">✅ Vrai</button>
+                <button class="mq-opt" onclick="mqAnswer(this,'ko','mfq3')">❌ Faux</button>
+              </div>
+              <div class="mq-fb" id="mfq3"></div>
+            </div>
+            <div class="mq-item">
+              <div class="mq-q">4. Une rubrique dans Classroom sert à :</div>
+              <div class="mq-opts">
+                <button class="mq-opt" onclick="mqAnswer(this,'ko','mfq4')">Décorer le cours</button>
+                <button class="mq-opt" onclick="mqAnswer(this,'ok','mfq4')">Organiser les travaux par thème ✅</button>
+                <button class="mq-opt" onclick="mqAnswer(this,'ko','mfq4')">Supprimer des apprenantes</button>
+              </div>
+              <div class="mq-fb" id="mfq4"></div>
+            </div>
+          </div>
+
+          <div class="ib yellow" style="margin-top:18px"><div class="ib-title">📝 Exercice</div>Créer un quiz de 5 questions sur votre activité agricole ou sur les bases de Classroom.</div>
+          <div class="ib green"><div class="ib-title">📤 Livrable</div>Partager le lien du quiz dans votre Classroom.</div>
+          <div class="ib red"><div class="ib-title">🎯 Mission</div>Tester le quiz d'une autre participante et lui donner un retour bienveillant en commentaire.</div>
+
+          <div class="hint-zone">
+            <div class="hint-zone-title">💡 Indices</div>
+            <div class="hint-item">
+              <button class="hint-btn" onclick="toggleHint(this)"><span>🔎 Comment activer le mode Quiz dans Google Forms ?</span><span class="hint-arrow">▶</span></button>
+              <div class="hint-body">Dans Google Forms, cliquez sur l'icône ⚙️ en haut à droite. Une fenêtre s'ouvre avec 3 onglets : "Général", "Présentation", "Quizzes". Cliquez sur <strong>"Quizzes"</strong> puis activez le curseur <strong>"Transformer en quiz"</strong>. Enregistrez.</div>
+            </div>
+            <div class="hint-item">
+              <button class="hint-btn" onclick="toggleHint(this)"><span>🔎 Comment indiquer la bonne réponse et ajouter un feedback ?</span><span class="hint-arrow">▶</span></button>
+              <div class="hint-body">Après avoir activé le mode quiz, une option <strong>"Réponses"</strong> apparaît en bas de chaque question. Cliquez dessus pour :<br>1. Cocher la bonne réponse<br>2. Attribuer des points (ex: 1 point par question)<br>3. Ajouter un <strong>"Feedback de réponse"</strong> : un texte qui s'affiche selon que la réponse est juste ou fausse.</div>
+            </div>
+          </div>
+
+          <div style="margin-top:16px">
+            <button class="corrige-btn" onclick="toggleCorrige(this)">✅ Voir le corrigé — Exemple de quiz complet</button>
+            <div class="corrige-content">
+              <strong>✅ Exemple de quiz "Bases Google Classroom" :</strong>
+              <ul>
+                <li>Q1 (Choix multiple) : "Google Classroom sert à…" → Gérer une formation ✅ | Feedback : "Exact ! C'est une plateforme d'apprentissage en ligne."</li>
+                <li>Q2 (Choix multiple) : "Où créer un devoir ?" → Travaux des élèves → Créer ✅ | Feedback : "Bravo ! L'onglet Travaux des élèves est votre espace de création."</li>
+                <li>Q3 (Vrai/Faux) : "On peut programmer un devoir → Vrai ✅" | Feedback si faux : "Si ! Dans Créer → Devoir → choisissez une date de publication future."</li>
+                <li>Q4 (Choix multiple) : "Une rubrique sert à…" → Organiser par thème ✅</li>
+                <li>Q5 (Réponse courte) : "Citez un avantage de Google Classroom pour votre formation." → Non auto-corrigé, réponse libre.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="done-badge" id="done-sb-3">🏆 Séance 3 terminée !</div><br>
+          <button class="mark-done-btn" onclick="markDone('sb-3',3)">✔ Marquer comme terminée</button>
+        </div></div>
+      </div>
+
+      <!-- SESSION 4 -->
+      <div class="session-block" id="sb-4">
+        <div class="session-toggle-header" onclick="toggleSession('sb-4')">
+          <div class="s-emoji">🌟</div>
+          <div class="s-meta">
+            <h3>Séance 4 — Gamification du parcours</h3>
+            <span>Créer 3 niveaux progressifs pour motiver vos apprenantes</span>
+          </div>
+          <span class="s-arrow">▶</span>
+        </div>
+        <div class="session-content"><div class="session-inner">
+
+          <div class="theory-box">
+            <h4>🎓 La gamification : les jeux au service de l'apprentissage</h4>
+            <p>La gamification, c'est intégrer des mécanismes de jeux vidéo (niveaux, défis, récompenses) dans un contexte éducatif. Des études montrent qu'elle augmente la motivation de 48% et améliore la rétention des connaissances. Dans Classroom, les <strong>rubriques nommées "Niveau 1, 2, 3"</strong> créent cet effet sans aucun outil supplémentaire !</p>
+          </div>
+
+          <div class="ib blue"><div class="ib-title">🎯 Objectif</div>Créer un parcours à 3 niveaux progressifs avec 1 défi par niveau pour motiver vos apprenantes.</div>
+
+          <div class="lesson-section">
+            <div class="lesson-section-title">🧩 Cours — La Taxonomie de Bloom appliquée</div>
+            <div class="ib gray">
+              <div class="ib-title">Les 3 niveaux selon Bloom</div>
+              <ul>
+                <li>🥉 <strong>Niveau 1 — Observer &amp; Identifier :</strong> Se rappeler, reconnaître. Devoir : "Listez 3 outils numériques que vous utilisez déjà dans votre exploitation."</li>
+                <li>🥈 <strong>Niveau 2 — Comprendre &amp; Faire :</strong> Appliquer dans Classroom. Devoir : "Créez une annonce dans votre Classroom et prenez une capture d'écran."</li>
+                <li>🥇 <strong>Niveau 3 — Créer &amp; Partager :</strong> Produire quelque chose de nouveau. Devoir : "Créez un quiz de 5 questions sur votre domaine et partagez-le avec une collègue."</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="lesson-section">
+            <div class="lesson-section-title">🧩 Cours — Créer le parcours dans Classroom</div>
+            <ul class="step-list">
+              <li><span class="sn">1</span><div>Dans "Travaux des élèves" → <strong>"Créer"</strong> → <strong>"Rubrique"</strong> → Nom : <strong>"🥉 Niveau 1 — Débutante"</strong></div></li>
+              <li><span class="sn">2</span><div>Créer la 2ème rubrique : <strong>"🥈 Niveau 2 — Intermédiaire"</strong></div></li>
+              <li><span class="sn">3</span><div>Créer la 3ème rubrique : <strong>"🥇 Niveau 3 — Experte"</strong></div></li>
+              <li><span class="sn">4</span><div>Dans chaque rubrique, créer <strong>1 devoir</strong> avec une consigne progressive.</div></li>
+              <li><span class="sn">5</span><div>Dans la consigne du Niveau 1, précisez : "Pour passer au Niveau 2, rendez votre travail et attendez la correction de votre formatrice !"</div></li>
+            </ul>
+          </div>
+
+          <div class="ib yellow"><div class="ib-title">📝 Exercice</div>Créer vos 3 rubriques de niveaux avec 1 devoir progressif chacune. Utilisez des emojis dans les titres pour rendre le parcours plus attrayant.</div>
+          <div class="ib green"><div class="ib-title">📤 Livrable</div>Partager une capture de votre parcours gamifié ou son lien.</div>
+          <div class="ib red"><div class="ib-title">🎯 Mission</div>Faites tester votre parcours par quelqu'un et observez : est-ce qu'il comprend qu'il faut avancer niveau par niveau ? Si non, améliorez les consignes.</div>
+
+          <div class="hint-zone">
+            <div class="hint-zone-title">💡 Indices</div>
+            <div class="hint-item">
+              <button class="hint-btn" onclick="toggleHint(this)"><span>🔎 Comment rendre mon parcours encore plus motivant ?</span><span class="hint-arrow">▶</span></button>
+              <div class="hint-body">Quelques idées simples et efficaces :<br>• Ajoutez un <strong>badge virtuel</strong> dans votre commentaire de correction ("🏆 Félicitations ! Vous passez au Niveau 2 !")<br>• Créez une <strong>annonce</strong> pour chaque apprenante qui passe un niveau<br>• Ajoutez une <strong>image inspirante</strong> dans la description de chaque niveau (paysage agricole, citation motivante)</div>
+            </div>
+            <div class="hint-item">
+              <button class="hint-btn" onclick="toggleHint(this)"><span>🔎 Que faire si une apprenante est bloquée au Niveau 1 ?</span><span class="hint-arrow">▶</span></button>
+              <div class="hint-body">Envoyez-lui un <strong>commentaire privé</strong> bienveillant sur son devoir pour l'encourager. Proposez-lui une aide concrète ("Avez-vous besoin d'aide pour rédiger votre présentation ?"). L'important est qu'aucune apprenante ne se sente abandonnée. Le numérique peut être intimidant au début — votre soutien fait toute la différence !</div>
+            </div>
+          </div>
+
+          <div style="margin-top:16px">
+            <button class="corrige-btn" onclick="toggleCorrige(this)">✅ Voir le corrigé</button>
+            <div class="corrige-content">
+              <strong>✅ Exemple de parcours gamifié :</strong>
+              <ul>
+                <li>🥉 <strong>Niveau 1 :</strong> "Listez 3 outils numériques déjà utilisés dans votre exploitation (WhatsApp, email, Excel...)" → objectif : réfléchir à son niveau de départ</li>
+                <li>🥈 <strong>Niveau 2 :</strong> "Créez une annonce dans votre Classroom et partagez la capture d'écran en commentaire" → objectif : action concrète dans l'outil</li>
+                <li>🥇 <strong>Niveau 3 :</strong> "Créez un quiz de 5 questions sur votre domaine agricole et testez-le avec une collègue. Partagez son retour." → objectif : créer ET partager</li>
+                <li>🌟 <strong>Conseil :</strong> mettez des emojis dans chaque titre ! "🥉 Niveau 1" est beaucoup plus engageant que "Rubrique 1".</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="done-badge" id="done-sb-4">🏆 Séance 4 terminée !</div><br>
+          <button class="mark-done-btn" onclick="markDone('sb-4',4)">✔ Marquer comme terminée</button>
+        </div></div>
+      </div>
+    </div><!-- end mod2 -->
+
+    <!-- ===== MODULE 3 ===== -->
+    <div class="mod-panel" id="mod3">
+      <div class="mod-header" data-emoji="📊" style="background:linear-gradient(135deg,#1565c0,#1a73e8)">
+        <h2>MODULE 3 — Corriger &amp; Évaluer</h2>
+        <p>Maîtriser le feedback bienveillant et les quiz auto-corrigés</p>
+        <div class="mod-meta">
+          <span class="mod-chip">📅 2 séances</span>
+          <span class="mod-chip">⏱ ~2h</span>
+          <span class="mod-chip">🎯 Niveau intermédiaire</span>
+        </div>
+      </div>
+
+      <div class="ib blue" style="margin-bottom:22px">
+        <div class="ib-title">📖 Cours — L'évaluation bienveillante</div>
+        <p>Corriger n'est pas sanctionner — c'est <strong>accompagner</strong>. Un bon feedback aide l'apprenante à comprendre ce qu'elle a réussi et comment progresser. Des études en pédagogie montrent qu'un feedback <strong>spécifique, encourageant et actionnable</strong> est 3x plus efficace qu'une simple note. Dans Classroom, vous pouvez laisser des commentaires privés visibles uniquement par chaque apprenante.</p>
+      </div>
+
+      <!-- SESSION 5 -->
+      <div class="session-block" id="sb-5">
+        <div class="session-toggle-header" onclick="toggleSession('sb-5')">
+          <div class="s-emoji">📊</div>
+          <div class="s-meta">
+            <h3>Séance 5 — Corriger et suivre les travaux</h3>
+            <span>Commentaires privés, notes et tableau de suivi</span>
+          </div>
+          <span class="s-arrow">▶</span>
+        </div>
+        <div class="session-content"><div class="session-inner">
+
+          <div class="theory-box">
+            <h4>🎓 La méthode "Sandwich" pour un feedback parfait</h4>
+            <p>Le feedback Sandwich est la technique la plus utilisée en pédagogie :</p>
+            <ul>
+              <li>🍞 <strong>Pain du dessus :</strong> un point positif sincère et spécifique</li>
+              <li>🥗 <strong>Garniture :</strong> l'axe d'amélioration concret et actionnable</li>
+              <li>🍞 <strong>Pain du dessous :</strong> un encouragement final chaleureux</li>
+            </ul>
+            <p style="margin-top:8px">Exemple : "Votre présentation est très claire et bien rédigée 🌟 [pain]. Pour la prochaine fois, essayez d'ajouter un exemple tiré de votre exploitation [garniture]. Vous êtes sur la bonne voie, continuez ainsi !" [pain]</p>
+          </div>
+
+          <div class="ib blue"><div class="ib-title">🎯 Objectif</div>Savoir accéder aux travaux rendus, laisser un commentaire bienveillant et attribuer une note.</div>
+
+          <div class="lesson-section">
+            <div class="lesson-section-title">🧩 Cours — Accéder aux travaux et corriger</div>
+            <ul class="step-list">
+              <li><span class="sn">1</span><div>Dans votre cours, cliquez sur un <strong>devoir</strong> dans "Travaux des élèves".</div></li>
+              <li><span class="sn">2</span><div>Vous voyez un résumé : "X rendus / X non rendus". Cliquez sur <strong>"X rendus"</strong> pour voir la liste.</div></li>
+              <li><span class="sn">3</span><div>Cliquez sur le <strong>nom d'une apprenante</strong> pour voir son travail en détail.</div></li>
+              <li><span class="sn">4</span><div>À droite : champ <strong>"Note"</strong> → saisissez la note (sur 100 par défaut, modifiable dans les paramètres).</div></li>
+              <li><span class="sn">5</span><div>En bas à droite : <strong>"Commentaire privé"</strong> → rédigez votre feedback (méthode Sandwich !).</div></li>
+              <li><span class="sn">6</span><div>Cliquez sur <strong>"Rendre"</strong> → l'apprenante reçoit une notification et peut lire votre correction.</div></li>
+            </ul>
+          </div>
+
+          <div class="lesson-section">
+            <div class="lesson-section-title">🧩 Cours — Le tableau des notes</div>
+            <div class="ib gray">
+              <div class="ib-title">Suivre toutes vos apprenantes en un coup d'œil</div>
+              Dans votre cours, cliquez sur l'onglet <strong>"Notes"</strong>. Vous verrez un tableau avec :<br>
+              • Toutes vos apprenantes en lignes<br>
+              • Tous vos devoirs en colonnes<br>
+              • Les notes de chacune pour chaque devoir<br><br>
+              C'est votre <strong>tableau de bord de suivi</strong> ! Vous pouvez identifier rapidement qui est en retard ou en difficulté.
+            </div>
+          </div>
+
+          <!-- Mini quiz -->
+          <div class="mini-quiz">
+            <div class="mq-title">🧪 Quiz Pédagogie</div>
+            <div class="mq-item">
+              <div class="mq-q">1. Un bon feedback pédagogique est :</div>
+              <div class="mq-opts">
+                <button class="mq-opt" onclick="mqAnswer(this,'ko','mfq5')">Uniquement négatif pour faire progresser</button>
+                <button class="mq-opt" onclick="mqAnswer(this,'ok','mfq5')">Constructif : positif + amélioration + encouragement ✅</button>
+                <button class="mq-opt" onclick="mqAnswer(this,'ko','mfq5')">Inutile, la note suffit</button>
+              </div>
+              <div class="mq-fb" id="mfq5"></div>
+            </div>
+            <div class="mq-item">
+              <div class="mq-q">2. Pourquoi évaluer les apprenantes ?</div>
+              <div class="mq-opts">
+                <button class="mq-opt" onclick="mqAnswer(this,'ko','mfq6')">Pour les punir en cas d'erreur</button>
+                <button class="mq-opt" onclick="mqAnswer(this,'ok','mfq6')">Pour suivre leur progression et adapter la formation ✅</button>
+              </div>
+              <div class="mq-fb" id="mfq6"></div>
+            </div>
+            <div class="mq-item">
+              <div class="mq-q">3. Vrai/Faux : Un quiz Google Forms peut se corriger automatiquement ?</div>
+              <div class="mq-opts">
+                <button class="mq-opt" onclick="mqAnswer(this,'ok','mfq7')">✅ Vrai</button>
+                <button class="mq-opt" onclick="mqAnswer(this,'ko','mfq7')">❌ Faux</button>
+              </div>
+              <div class="mq-fb" id="mfq7"></div>
+            </div>
+          </div>
+
+          <div class="ib yellow" style="margin-top:18px"><div class="ib-title">📝 Exercice</div>Corriger le devoir de présentation (Séance 2) avec un commentaire Sandwich bienveillant et une note.</div>
+          <div class="ib green"><div class="ib-title">📤 Livrable</div>Copier-coller votre commentaire de correction dans la Classroom de la formatrice (en commentaire de cette séance).</div>
+          <div class="ib red"><div class="ib-title">🎯 Mission</div>Pour chaque correction : identifier 1 point fort CONCRET et 1 amélioration PRÉCISE. Pas de formules vagues comme "C'est bien" ou "À améliorer".</div>
+
+          <div class="hint-zone">
+            <div class="hint-zone-title">💡 Indices</div>
+            <div class="hint-item">
+              <button class="hint-btn" onclick="toggleHint(this)"><span>🔎 Comment changer la notation (max points) d'un devoir ?</span><span class="hint-arrow">▶</span></button>
+              <div class="hint-body">Lors de la création d'un devoir, à droite vous trouverez un champ <strong>"Points"</strong>. Par défaut il est sur 100. Cliquez dessus pour le modifier (ex: 10, 20, ou choisir "Sans note" pour un devoir formatif sans notation chiffrée).</div>
+            </div>
+            <div class="hint-item">
+              <button class="hint-btn" onclick="toggleHint(this)"><span>🔎 Comment écrire un feedback spécifique plutôt que vague ?</span><span class="hint-arrow">▶</span></button>
+              <div class="hint-body">Astuce : remplacez les formules générales par des formules <strong>ciblées sur le contenu</strong>.<br><br>❌ Vague : "C'est bien !"<br>✅ Spécifique : "Votre description de votre élevage caprin est très précise et montre que vous connaissez bien votre métier."<br><br>❌ Vague : "À améliorer."<br>✅ Spécifique : "La prochaine fois, essayez d'ajouter une phrase sur vos attentes pour la formation — ça m'aiderait à adapter mes cours !"</div>
+            </div>
+          </div>
+
+          <div style="margin-top:16px">
+            <button class="corrige-btn" onclick="toggleCorrige(this)">✅ Voir le corrigé — Exemples de feedback</button>
+            <div class="corrige-content">
+              <strong>✅ Exemple complet de feedback Sandwich :</strong><br><br>
+              "Merci pour cette belle présentation ! 🌱 Votre description de votre élevage ovin est très précise et j'ai adoré savoir que vous avez 80 brebis — cela montre votre expertise de terrain. 🍞<br><br>Pour les prochaines séances, pensez à préciser ce que vous voulez concretement apprendre à faire avec Classroom : créer des quiz ? Partager des fiches ? Cela m'aidera à adapter mes cours à vos besoins. 🥗<br><br>Vous démarrez très bien cette formation, continuez ainsi ! Je suis impatiente de voir votre Classroom se développer. 🍞"
+            </div>
+          </div>
+
+          <div class="done-badge" id="done-sb-5">🏆 Séance 5 terminée !</div><br>
+          <button class="mark-done-btn" onclick="markDone('sb-5',5)">✔ Marquer comme terminée</button>
+        </div></div>
+      </div>
+
+      <!-- SESSION 6 -->
+      <div class="session-block" id="sb-6">
+        <div class="session-toggle-header" onclick="toggleSession('sb-6')">
+          <div class="s-emoji">🏅</div>
+          <div class="s-meta">
+            <h3>Séance 6 — Quiz avancé avec feedback automatique</h3>
+            <span>Feedbacks personnalisés selon bonne/mauvaise réponse</span>
+          </div>
+          <span class="s-arrow">▶</span>
+        </div>
+        <div class="session-content"><div class="session-inner">
+
+          <div class="theory-box">
+            <h4>🎓 Le feedback immédiat : un accélérateur d'apprentissage</h4>
+            <p>En pédagogie, le <strong>feedback immédiat</strong> (recevoir une explication juste après une erreur) est 4x plus efficace qu'un feedback différé. Avec Google Forms en mode Quiz, vos apprenantes voient instantanément si elles ont bon, et pourquoi. Vous pouvez personnaliser un message pour chaque bonne ou mauvaise réponse — c'est de la pédagogie individualisée automatisée !</p>
+          </div>
+
+          <div class="ib blue"><div class="ib-title">🎯 Objectif</div>Créer un quiz avec des feedbacks différents selon la réponse, et configurer l'affichage des résultats.</div>
+
+          <div class="lesson-section">
+            <div class="lesson-section-title">🧩 Cours — Configurer les feedbacks de réponse</div>
+            <ul class="step-list">
+              <li><span class="sn">1</span><div>Dans Google Forms (mode Quiz activé), cliquez sur une question.</div></li>
+              <li><span class="sn">2</span><div>En bas de la question, cliquez sur <strong>"Ajouter un feedback de réponse"</strong>.</div></li>
+              <li><span class="sn">3</span><div>Onglet <strong>"Réponses incorrectes"</strong> : rédigez l'explication de la bonne réponse (ex: "Pas tout à fait ! La bonne réponse est [X] parce que…")</div></li>
+              <li><span class="sn">4</span><div>Onglet <strong>"Réponses correctes"</strong> : rédigez un message encourageant (ex: "Parfait ! Vous avez bien compris que…")</div></li>
+              <li><span class="sn">5</span><div>Optionnel onglet <strong>"Toutes les réponses"</strong> : un message qui apparaît quoi qu'il arrive.</div></li>
+              <li><span class="sn">6</span><div>Dans Paramètres ⚙️ → Quizzes : choisir <strong>"Immédiatement après l'envoi"</strong> pour que le score soit visible dès la soumission.</div></li>
+            </ul>
+          </div>
+
+          <div class="lesson-section">
+            <div class="lesson-section-title">📚 Cours — Analyser les résultats de vos apprenantes</div>
+            <div class="ib gray">
+              <div class="ib-title">L'onglet "Réponses" dans Google Forms</div>
+              Après que vos apprenantes ont répondu, allez dans l'onglet <strong>"Réponses"</strong> de votre Forms. Vous verrez :<br>
+              • Un <strong>graphique</strong> pour chaque question (quelles réponses ont été choisies)<br>
+              • Le <strong>score moyen</strong> de toutes les participantes<br>
+              • Les réponses individuelles de chacune<br><br>
+              Si beaucoup ratent la même question → c'est un signal pour <strong>retravailler cette notion</strong> en séance !
+            </div>
+          </div>
+
+          <!-- Mini quiz -->
+          <div class="mini-quiz">
+            <div class="mq-title">🧪 Quiz avancé</div>
+            <div class="mq-item">
+              <div class="mq-q">1. Quand afficher les résultats d'un quiz formatif (d'entraînement) ?</div>
+              <div class="mq-opts">
+                <button class="mq-opt" onclick="mqAnswer(this,'ok','mfq8')">Immédiatement après l'envoi ✅</button>
+                <button class="mq-opt" onclick="mqAnswer(this,'ko','mfq8')">Jamais, pour garder le suspense</button>
+                <button class="mq-opt" onclick="mqAnswer(this,'ko','mfq8')">Seulement à la fin du cours</button>
+              </div>
+              <div class="mq-fb" id="mfq8"></div>
+            </div>
+            <div class="mq-item">
+              <div class="mq-q">2. Si 80% de vos apprenantes ratent la question 3, que faites-vous ?</div>
+              <div class="mq-opts">
+                <button class="mq-opt" onclick="mqAnswer(this,'ko','mfq9')">Rien, c'est leur problème</button>
+                <button class="mq-opt" onclick="mqAnswer(this,'ok','mfq9')">Je reprends cette notion en séance suivante ✅</button>
+                <button class="mq-opt" onclick="mqAnswer(this,'ko','mfq9')">Je supprime la question</button>
+              </div>
+              <div class="mq-fb" id="mfq9"></div>
+            </div>
+          </div>
+
+          <div class="ib yellow" style="margin-top:16px"><div class="ib-title">📝 Exercice</div>Reprendre le quiz de la séance 3 et ajouter un feedback bienveillant pour chaque réponse (correcte et incorrecte).</div>
+          <div class="ib green"><div class="ib-title">📤 Livrable</div>Partager le lien du quiz avec feedbacks actifs.</div>
+
+          <div class="hint-zone">
+            <div class="hint-zone-title">💡 Indices</div>
+            <div class="hint-item">
+              <button class="hint-btn" onclick="toggleHint(this)"><span>🔎 Mon bouton "Feedback de réponse" n'apparaît pas</span><span class="hint-arrow">▶</span></button>
+              <div class="hint-body">Le bouton "Ajouter un feedback de réponse" n'apparaît que si le <strong>mode Quiz est bien activé</strong>. Vérifiez dans Paramètres ⚙️ → Quizzes → "Transformer en quiz" est activé. Ensuite, en cliquant sur une question, vous verrez en bas à gauche : <strong>"Réponses"</strong> puis le champ de feedback.</div>
+            </div>
+          </div>
+
+          <div style="margin-top:16px">
+            <button class="corrige-btn" onclick="toggleCorrige(this)">✅ Voir le corrigé</button>
+            <div class="corrige-content">
+              <strong>✅ Exemples de feedbacks pour un quiz agricole :</strong>
+              <ul>
+                <li>✅ <strong>Bonne réponse :</strong> "Excellent ! Vous avez bien retenu que Google Classroom est gratuit pour les établissements. C'est un avantage considérable pour vos formations !"</li>
+                <li>❌ <strong>Mauvaise réponse :</strong> "Pas tout à fait ! La bonne réponse est B. Google Classroom ne sert pas à envoyer des SMS — c'est Gmail ou WhatsApp qui font ça. Classroom est fait pour organiser des cours."</li>
+                <li>🌟 <strong>Conseil :</strong> les feedbacks doivent enseigner, pas seulement valider. Une mauvaise réponse est une opportunité d'apprendre !</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="done-badge" id="done-sb-6">🏆 Séance 6 terminée !</div><br>
+          <button class="mark-done-btn" onclick="markDone('sb-6',6)">✔ Marquer comme terminée</button>
+        </div></div>
+      </div>
+    </div><!-- end mod3 -->
+
+    <!-- ===== MODULE 4 ===== -->
+    <div class="mod-panel" id="mod4">
+      <div class="mod-header" data-emoji="🏆" style="background:linear-gradient(135deg,#880e4f,#e91e63)">
+        <h2>MODULE 4 — Communication &amp; Présentation Finale</h2>
+        <p>WhatsApp Business + Grande Récolte : devenez Formatrice Numérique !</p>
+        <div class="mod-meta">
+          <span class="mod-chip">📅 2 séances</span>
+          <span class="mod-chip">⏱ ~2h</span>
+          <span class="mod-chip">🌟 Certification finale</span>
+        </div>
+      </div>
+
+      <div class="ib red" style="margin-bottom:22px">
+        <div class="ib-title">📖 Cours — L'écosystème numérique de la formatrice</div>
+        <p>Une formatrice numérique efficace utilise <strong>plusieurs outils complémentaires</strong> :<br>
+        • <strong>Google Classroom</strong> : l'espace officiel (ressources, devoirs, évaluations)<br>
+        • <strong>WhatsApp Business</strong> : la communication rapide et informelle<br>
+        • <strong>Google Meet</strong> : les séances en visioconférence<br>
+        Ces outils forment un écosystème cohérent où chacun a son rôle.</p>
+      </div>
+
+      <!-- SESSION 7 -->
+      <div class="session-block" id="sb-7">
+        <div class="session-toggle-header" onclick="toggleSession('sb-7')">
+          <div class="s-emoji">📲</div>
+          <div class="s-meta">
+            <h3>Séance 7 — WhatsApp Business pour la formation</h3>
+            <span>Créer un groupe professionnel et configurer les messages automatiques</span>
+          </div>
+          <span class="s-arrow">▶</span>
+        </div>
+        <div class="session-content"><div class="session-inner">
+
+          <div class="theory-box">
+            <h4>🎓 WhatsApp Business vs WhatsApp classique</h4>
+            <p>WhatsApp Business est <strong>gratuit</strong> et ajoute des fonctionnalités professionnelles :<br>
+            • Un <strong>profil entreprise</strong> complet (nom, description, secteur, site web)<br>
+            • Des <strong>réponses automatiques</strong> (bienvenue, absence)<br>
+            • Des <strong>étiquettes</strong> pour classer les contacts (Apprenante active, En pause…)<br>
+            • Des <strong>statistiques</strong> de messages<br>
+            Pour une formatrice, c'est l'outil de communication complémentaire idéal à Classroom.</p>
+          </div>
+
+          <div class="ib blue"><div class="ib-title">🎯 Objectif</div>Configurer WhatsApp Business et créer un groupe formation professionnel avec message de bienvenue automatique.</div>
+
+          <div class="lesson-section">
+            <div class="lesson-section-title">🧩 Cours — Installer et configurer WhatsApp Business</div>
+            <ul class="step-list">
+              <li><span class="sn">1</span><div>Téléchargez <strong>WhatsApp Business</strong> (gratuit) sur l'App Store (iPhone) ou le Play Store (Android).</div></li>
+              <li><span class="sn">2</span><div>Ouvrez l'app → entrez votre numéro → vérifiez avec le code SMS reçu.</div></li>
+              <li><span class="sn">3</span><div>Configurez votre <strong>profil entreprise</strong> : Paramètres ⚙️ → Profil → remplissez le nom, la description, le secteur (ex: "Agriculture / Formation"), l'adresse et les horaires.</div></li>
+              <li><span class="sn">4</span><div>Créez votre <strong>message de bienvenue</strong> : Paramètres ⚙️ → Outils Business → Message de bienvenue → activez et rédigez.</div></li>
+              <li><span class="sn">5</span><div>Créez un <strong>groupe</strong> : icône "Nouveau" → "Nouveau groupe" → ajoutez les apprenantes → choisissez un nom et une image de groupe.</div></li>
+            </ul>
+          </div>
+
+          <div class="lesson-section">
+            <div class="lesson-section-title">📚 Cours — Règles d'or du groupe WhatsApp formation</div>
+            <div class="ib gray">
+              <div class="ib-title">Charte d'utilisation du groupe</div>
+              Partagez ces règles dès le début avec vos apprenantes :
+              <ul>
+                <li>📅 <strong>Horaires :</strong> messages entre [heure] et [heure] uniquement</li>
+                <li>💬 <strong>Contenu :</strong> questions liées à la formation uniquement</li>
+                <li>🔗 <strong>Ressources :</strong> les documents officiels sont sur Classroom (pas WhatsApp)</li>
+                <li>🤫 <strong>Respect :</strong> pas de messages qui ne concernent pas tout le groupe</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="ib yellow"><div class="ib-title">📝 Exercice</div>Configurer WhatsApp Business + créer un groupe + rédiger le message de bienvenue automatique.</div>
+          <div class="ib green"><div class="ib-title">📤 Livrable</div>Partager le nom de votre groupe + l'objectif en 2 phrases.</div>
+          <div class="ib red"><div class="ib-title">🎯 Mission</div>Envoyer votre premier message de bienvenue dans le groupe (même si vous êtes seule dedans pour l'instant !).</div>
+
+          <div class="hint-zone">
+            <div class="hint-zone-title">💡 Indices</div>
+            <div class="hint-item">
+              <button class="hint-btn" onclick="toggleHint(this)"><span>🔎 Je n'ai pas de deuxième téléphone — puis-je avoir WhatsApp Business ET WhatsApp classique ?</span><span class="hint-arrow">▶</span></button>
+              <div class="hint-body">Oui ! Depuis 2023, vous pouvez avoir les <strong>deux applications sur le même téléphone</strong>, mais avec <strong>deux numéros différents</strong>. Solution : utilisez votre numéro professionnel pour WhatsApp Business. Ou activez simplement WhatsApp Business avec votre numéro actuel — cela remplacera l'application classique mais garde tous vos contacts et messages.</div>
+            </div>
+            <div class="hint-item">
+              <button class="hint-btn" onclick="toggleHint(this)"><span>🔎 Comment trouver un bon nom pour mon groupe ?</span><span class="hint-arrow">▶</span></button>
+              <div class="hint-body">Critères d'un bon nom de groupe :<br>• <strong>Court</strong> (il s'affichera coupé si trop long)<br>• <strong>Professionnel</strong> (pas de pseudonymes)<br>• <strong>Descriptif</strong> de l'objectif<br><br>✅ Bons exemples : "🌱 Formation Num. 2025", "🎓 Formatrices du Terroir", "📱 Formation [Votre nom]"<br>❌ À éviter : "Groupe formation 1", "test", "les filles"</div>
+            </div>
+          </div>
+
+          <div style="margin-top:16px">
+            <button class="corrige-btn" onclick="toggleCorrige(this)">✅ Voir le corrigé</button>
+            <div class="corrige-content">
+              <strong>✅ Exemple complet WhatsApp Business :</strong>
+              <ul>
+                <li>📱 <strong>Nom du groupe :</strong> "🌱 Formation Num. — Marie D."</li>
+                <li>📋 <strong>Description :</strong> "Espace d'échange — Formation Google Classroom 8 séances. Questions bienvenues entre 8h et 18h 🌿"</li>
+                <li>🤖 <strong>Message de bienvenue :</strong> "Bonjour et bienvenue ! Je suis Marie, votre formatrice. Ce groupe est notre espace d'échange rapide. Pour les ressources et devoirs, rendez-vous sur notre Classroom 🎓. N'hésitez pas à me poser vos questions — bonne formation !"</li>
+                <li>⚖️ <strong>Règle d'or :</strong> Classroom = officiel (devoirs, notes, ressources). WhatsApp = informel (questions rapides, encouragements, rappels). Jamais l'inverse !</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="done-badge" id="done-sb-7">🏆 Séance 7 terminée !</div><br>
+          <button class="mark-done-btn" onclick="markDone('sb-7',7)">✔ Marquer comme terminée</button>
+        </div></div>
+      </div>
+
+      <!-- SESSION 8 -->
+      <div class="session-block" id="sb-8">
+        <div class="session-toggle-header" onclick="toggleSession('sb-8')">
+          <div class="s-emoji">🏆</div>
+          <div class="s-meta">
+            <h3>Séance 8 — Grande Récolte : Présentation Finale</h3>
+            <span>Présenter votre Classroom et obtenir votre certification formatrice numérique !</span>
+          </div>
+          <span class="s-arrow">▶</span>
+        </div>
+        <div class="session-content"><div class="session-inner">
+
+          <div class="theory-box">
+            <h4>🎓 Pourquoi une présentation finale ?</h4>
+            <p>La présentation finale n'est pas un examen stressant — c'est une <strong>célébration de votre parcours</strong> ! Elle vous permet de :<br>
+            • Consolider vos apprentissages en les expliquant aux autres<br>
+            • Recevoir des retours bienveillants de vos collègues<br>
+            • Prendre confiance en vous comme formatrice numérique<br>
+            • Inspirer les autres avec votre travail<br>
+            <em>En pédagogie, enseigner est la meilleure façon d'apprendre !</em></p>
+          </div>
+
+          <div class="ib red"><div class="ib-title">🎯 Objectif final</div>Présenter votre Classroom complète au groupe en 5 minutes et valider votre certification de Formatrice Numérique Agricole.</div>
+
+          <div class="lesson-section">
+            <div class="lesson-section-title">🧩 Structure de votre présentation (5 minutes)</div>
+            <ul class="step-list">
+              <li><span class="sn">⏱1'</span><div><strong>Présentation personnelle :</strong> Prénom, exploitation, pourquoi vous avez suivi cette formation.</div></li>
+              <li><span class="sn">⏱1'</span><div><strong>Votre Classroom :</strong> Montrez l'interface — les rubriques, la bannière, la description. Comment vous l'avez organisée.</div></li>
+              <li><span class="sn">⏱1'</span><div><strong>Un quiz créé :</strong> Montrez le quiz de la séance 3 ou 6. Faites une question en live si possible !</div></li>
+              <li><span class="sn">⏱1'</span><div><strong>Votre parcours gamifié :</strong> Montrez les 3 niveaux. Expliquez votre logique pédagogique.</div></li>
+              <li><span class="sn">⏱1'</span><div><strong>Vos projets :</strong> Comment allez-vous utiliser Classroom après cette formation ? Avec qui ? Pour quoi ?</div></li>
+            </ul>
+          </div>
+
+          <div class="lesson-section">
+            <div class="lesson-section-title">📚 Cours — Grille d'auto-évaluation finale</div>
+            <div class="ib green">
+              <div class="ib-title">☐ Checklist de la formatrice numérique</div>
+              <ul>
+                <li>☐ J'ai créé une <strong>Classroom personnalisée</strong> (nom, description, bannière)</li>
+                <li>☐ J'ai organisé mon cours avec <strong>3+ rubriques thématiques</strong></li>
+                <li>☐ J'ai publié une <strong>annonce de bienvenue</strong> et un premier devoir</li>
+                <li>☐ J'ai créé un <strong>quiz Google Forms</strong> en mode quiz auto-corrigé</li>
+                <li>☐ J'ai créé un <strong>parcours gamifié</strong> à 3 niveaux progressifs</li>
+                <li>☐ J'ai corrigé un travail avec la <strong>méthode Sandwich</strong></li>
+                <li>☐ J'ai créé un quiz avec <strong>feedbacks automatiques</strong></li>
+                <li>☐ J'ai configuré <strong>WhatsApp Business</strong> pour ma formation</li>
+                <li>☐ J'ai <strong>présenté mon travail</strong> devant le groupe</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="ib green"><div class="ib-title">📤 Livrable final</div>Présentation orale de 5 minutes (en présentiel ou en vidéo si à distance).</div>
+
+          <div class="hint-zone">
+            <div class="hint-zone-title">💡 Indices pour réussir la présentation</div>
+            <div class="hint-item">
+              <button class="hint-btn" onclick="toggleHint(this)"><span>🔎 J'ai peur de parler devant le groupe, que faire ?</span><span class="hint-arrow">▶</span></button>
+              <div class="hint-body">Conseils testés par des centaines de formatrices :<br>• Préparez 5 <strong>mots-clés</strong> sur une feuille (pas un discours rédigé — ça paraît artificiel)<br>• <strong>Entraînez-vous seule</strong> une fois à voix haute (1 répétition suffit !)<br>• <strong>Montrez votre écran</strong> pendant la présentation — parler de ce qu'on montre est beaucoup plus naturel<br>• Rappelez-vous : le groupe est composé de <strong>collègues bienveillantes</strong>, pas de jurés<br>• Et surtout : vous avez <strong>vraiment travaillé</strong> pendant 7 séances — vous méritez d'être fière !</div>
+            </div>
+            <div class="hint-item">
+              <button class="hint-btn" onclick="toggleHint(this)"><span>🔎 Et si ma Classroom n'est pas parfaite ?</span><span class="hint-arrow">▶</span></button>
+              <div class="hint-body">Aucune Classroom n'est parfaite du premier coup ! La présentation célèbre votre <strong>progression</strong>, pas la perfection. Parlez de ce que vous avez appris, de ce qui vous a surpris, de ce que vous ferez différemment la prochaine fois. Les difficultés rencontrées et surmontées font partie de la richesse de votre témoignage !</div>
+            </div>
+          </div>
+
+          <div style="margin-top:16px">
+            <button class="corrige-btn" onclick="toggleCorrige(this)">🌟 Voir des conseils de présentation</button>
+            <div class="corrige-content">
+              <strong>🌟 Conseils de présentation pour briller :</strong>
+              <ul>
+                <li>📌 <strong>Commencez par une anecdote :</strong> "Quand j'ai ouvert Classroom pour la première fois, je ne savais pas du tout par où commencer…" — cela connecte immédiatement avec votre audience.</li>
+                <li>📌 <strong>Montrez, ne lisez pas :</strong> ouvrez votre Classroom en direct et commentez ce que vous montrez.</li>
+                <li>📌 <strong>Partagez un moment de fierté :</strong> quelle a été votre plus grande réussite pendant ce parcours ?</li>
+                <li>📌 <strong>Terminez par vos projets :</strong> "Je vais utiliser Classroom pour [projet concret] avec [public] dès [date]." Un projet concret montre que vous êtes prête à passer à l'action !</li>
+                <li>🏆 <strong>Rappel :</strong> en terminant ce parcours, vous rejoignez les formatrices numériques agricoles — un rôle précieux pour votre territoire !</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="done-badge" id="done-sb-8">🏆 🎉 PARCOURS COMPLET — Vous êtes Formatrice Numérique !</div><br>
+          <button class="mark-done-btn finale" onclick="markDone('sb-8',8)">🏆 Valider la Grande Récolte !</button>
+        </div></div>
+      </div>
+    </div><!-- end mod4 -->
+
+  </div>
+</div><!-- end page-modules -->
+
+<script>
+/* ====== PAGE NAVIGATION ====== */
+function showPage(name, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.main-nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+
+/* ====== MODULE TABS ====== */
+function showMod(id, btn) {
+  document.querySelectorAll('.mod-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.mod-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+/* ====== SESSION ACCORDION ====== */
+function toggleSession(id) {
+  document.getElementById(id).classList.toggle('open');
+}
+
+/* ====== HINTS ====== */
+function toggleHint(btn) {
+  btn.closest('.hint-item').classList.toggle('open');
+}
+
+/* ====== CORRIGÉ ====== */
+function toggleCorrige(btn) {
+  const c = btn.nextElementSibling;
+  c.classList.toggle('show');
+  btn.textContent = c.classList.contains('show') ? '🔼 Masquer' : (btn.textContent.includes('conseil') ? '🌟 Voir des conseils de présentation' : '✅ Voir le corrigé');
+}
+
+/* ====== MINI QUIZ ====== */
+function mqAnswer(btn, result, fbId) {
+  const group = btn.closest('.mq-opts');
+  if (group.querySelector('.mq-ok, .mq-ko')) return;
+  group.querySelectorAll('.mq-opt').forEach(b => b.disabled = true);
+  const fb = document.getElementById(fbId);
+  if (result === 'ok') {
+    btn.classList.add('mq-ok');
+    fb.textContent = '✅ Bonne réponse ! Excellent travail !';
+    fb.className = 'mq-fb show ok';
+  } else {
+    btn.classList.add('mq-ko');
+    const ok = Array.from(group.querySelectorAll('.mq-opt')).find(b => b.textContent.includes('✅'));
+    if (ok) ok.classList.add('mq-ok');
+    fb.textContent = '❌ Pas tout à fait ! La bonne réponse est en vert.';
+    fb.className = 'mq-fb show ko';
+  }
+}
+
+/* ====== GLOBAL PROGRESS ====== */
+const done = new Set();
+function markDone(id, num) {
+  done.add(num);
+  const b = document.getElementById('done-' + id);
+  if (b) b.classList.add('visible');
+  updateProgress();
+}
+function updateProgress() {
+  const total = 8, n = done.size, pct = Math.round(n/total*100);
+  const fill = document.getElementById('gp-fill');
+  if (fill) fill.style.width = pct + '%';
+  const l = document.getElementById('gp-left'); if (l) l.textContent = n + ' / ' + total + ' séances terminées';
+  const r = document.getElementById('gp-right'); if (r) r.textContent = pct + '%';
+  const dots = document.getElementById('gp-dots');
+  if (dots) {
+    dots.innerHTML = '';
+    ['S1','S2','S3','S4','S5','S6','S7','S8'].forEach((s,i) => {
+      const el = document.createElement('div');
+      el.className = 'gp-dot' + (done.has(i+1) ? ' done' : '');
+      el.textContent = done.has(i+1) ? '✓ '+s : s;
+      dots.appendChild(el);
+    });
+  }
+}
+updateProgress();
+
+/* ====== CONNEXION STEPS (original logic) ====== */
+const steps = [
+  {
+    num: 1, title: "Ouvre ton navigateur", accent: "#1e88e5",
+    body: `Commence par ouvrir ton navigateur web préféré (Chrome, Firefox, Edge…).\nClique dans la <span class="highlight">barre d'adresse</span> en haut et tape l'adresse ci-dessous.`,
+    content: `
+      <div class="mockscreen">
+        <div class="browser-bar"><div class="dot-red"></div><div class="dot-yellow"></div><div class="dot-green"></div><div class="url-bar">classroom.google.com</div></div>
+        <div style="text-align:center;padding:18px 0;color:#999;font-size:0.9rem;">↑ Tape cette adresse puis appuie sur <b>Entrée</b></div>
+      </div>
+      <div class="tip-box"><span class="tip-icon">💡</span><div>Tu peux aussi taper <b>Google Classroom</b> dans un moteur de recherche, puis cliquer sur le premier résultat officiel.</div></div>`
+  },
+  {
+    num: 2, title: "Clique sur « Se connecter »", accent: "#e53935",
+    body: `La page d'accueil de Classroom s'affiche. Tu vas voir un grand bouton bleu <span class="highlight">Se connecter</span>. Clique dessus !`,
+    content: `
+      <div class="mockscreen">
+        <div class="browser-bar"><div class="dot-red"></div><div class="dot-yellow"></div><div class="dot-green"></div><div class="url-bar">classroom.google.com</div></div>
+        <div style="text-align:center;padding:10px 0 18px;">
+          <div style="font-size:1.6rem;font-weight:800;color:#1a1a1a;margin-bottom:6px;">Google Classroom</div>
+          <div style="color:#555;font-size:0.92rem;margin-bottom:22px;">La salle de classe pour tout le monde</div>
+          <button class="mock-btn" style="width:200px;margin:0 auto;" onclick="this.textContent='✓ Connecté !';this.style.background='#43a047';">Se connecter</button>
+        </div>
+      </div>`
+  },
+  {
+    num: 3, title: "Entre ton adresse e-mail", accent: "#43a047",
+    body: `Google te demande ton adresse e-mail. Utilise ton adresse scolaire (souvent du type <span class="highlight">prenom.nom@ecole.fr</span>) ou l'adresse Gmail que ton établissement t'a donnée.`,
+    content: `
+      <div class="mockscreen">
+        <div class="google-card">
+          <div class="google-logo"><span><span class="g-blue">G</span><span class="g-red">o</span><span class="g-yellow">o</span><span class="g-blue">g</span><span class="g-green">l</span><span class="g-red">e</span></span></div>
+          <h3>Se connecter</h3><p>Utilisez votre compte Google</p>
+          <div class="interactive-demo">
+            <label>✏️ Essaie de taper ton e-mail ici :</label>
+            <input class="mock-input" type="email" id="emailInput" placeholder="prenom.nom@ecole.fr" oninput="checkEmail()">
+            <div class="feedback" id="emailFeedback"></div>
+          </div>
+        </div>
+      </div>
+      <div class="tip-box"><span class="tip-icon">🏫</span><div>Si tu ne connais pas ton adresse scolaire, demande à ton professeur ou à l'administration de l'école.</div></div>`
+  },
+  {
+    num: 4, title: "Entre ton mot de passe", accent: "#f57c00",
+    body: `Après avoir saisi ton e-mail, Google te demande ton <span class="highlight">mot de passe</span>. Tape-le soigneusement — il est sensible aux majuscules !`,
+    content: `
+      <div class="mockscreen">
+        <div class="google-card">
+          <div class="google-logo"><span><span class="g-blue">G</span><span class="g-red">o</span><span class="g-yellow">o</span><span class="g-blue">g</span><span class="g-green">l</span><span class="g-red">e</span></span></div>
+          <h3>Bonjour 👋</h3>
+          <p style="background:#f1f3f4;padding:6px 14px;border-radius:20px;display:inline-block;margin-bottom:18px;color:#444;">📧 eleve@ecole.fr</p>
+          <input class="mock-input" type="password" placeholder="Entrez votre mot de passe" id="pwInput" style="display:block;">
+          <button class="mock-btn" onclick="this.textContent='✓ Connecté !';this.style.background='#43a047';">Suivant</button>
+        </div>
+      </div>
+      <div class="tip-box"><span class="tip-icon">🔒</span><div>Ne partage jamais ton mot de passe avec quelqu'un d'autre, même un ami !</div></div>`
+  },
+  {
+    num: 5, title: "Rejoins ta classe", accent: "#8e24aa",
+    body: `Tu es maintenant dans Classroom ! Pour rejoindre une classe, clique sur le <span class="highlight">bouton +</span> en haut à droite, puis sur <b>Rejoindre un cours</b> et entre le code donné par ton professeur.`,
+    content: `
+      <div class="mockscreen" style="padding:14px;">
+        <div class="classroom-card">
+          <div class="classroom-header"><h4>🌱 Formation Numérique Agricole</h4><p>Votre formatrice · 12 apprenantes</p></div>
+          <div class="classroom-body">
+            <div style="font-size:0.88rem;color:#666;margin-bottom:6px;">Code de la classe :</div>
+            <div class="join-code">abc123</div>
+            <div style="font-size:0.85rem;color:#888;text-align:center;">← Ce code t'est donné par ta formatrice</div>
+          </div>
+        </div>
+      </div>
+      <div class="tip-box"><span class="tip-icon">📌</span><div>Le code de classe est unique pour chaque cours. Ta formatrice te l'enverra par WhatsApp ou l'affichera en séance.</div></div>`
+  },
+  {
+    num: 6, title: "Découvre ton tableau de bord", accent: "#00897b",
+    body: `Félicitations ! Tu es maintenant dans ta classe. Tu peux voir le <span class="highlight">Flux</span> (annonces), les <span class="highlight">Travaux</span> (devoirs), et les <span class="highlight">Personnes</span> (élèves et profs).`,
+    content: `
+      <div class="mockscreen" style="padding:14px;">
+        <div style="display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap;">
+          <div style="flex:1;min-width:100px;background:#e8f5e9;border-radius:10px;padding:14px;text-align:center;"><div style="font-size:1.4rem;">📢</div><div style="font-weight:700;font-size:0.88rem;color:#2e7d32;margin-top:6px;">Flux</div></div>
+          <div style="flex:1;min-width:100px;background:#e3f2fd;border-radius:10px;padding:14px;text-align:center;"><div style="font-size:1.4rem;">📝</div><div style="font-weight:700;font-size:0.88rem;color:#1565c0;margin-top:6px;">Travaux</div></div>
+          <div style="flex:1;min-width:100px;background:#fce4ec;border-radius:10px;padding:14px;text-align:center;"><div style="font-size:1.4rem;">👥</div><div style="font-weight:700;font-size:0.88rem;color:#880e4f;margin-top:6px;">Personnes</div></div>
+        </div>
+        <div style="background:#fff8e1;border-radius:10px;padding:14px;">
+          <div style="font-weight:700;font-size:0.9rem;color:#f57f17;margin-bottom:6px;">📬 Dernière annonce</div>
+          <div style="font-size:0.88rem;color:#555;">Bienvenue dans notre formation numérique ! Rendez-vous sur l'onglet Travaux pour votre premier devoir 🌱</div>
+        </div>
+      </div>`
+  }
+];
+
+let current = 0;
+function renderProgress() {
+  const wrap = document.getElementById('progress-wrap');
+  wrap.innerHTML = '';
+  steps.forEach((s, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'progress-dot ' + (i < current ? 'done' : i === current ? 'active' : 'locked');
+    dot.textContent = i < current ? '✓' : i + 1;
+    if (i < current) dot.onclick = () => goTo(i);
+    wrap.appendChild(dot);
+    if (i < steps.length - 1) {
+      const line = document.createElement('div');
+      line.className = 'progress-line ' + (i < current ? 'done' : '');
+      wrap.appendChild(line);
+    }
+  });
+}
+function renderStep() {
+  const s = steps[current];
+  const card = document.getElementById('step-card');
+  card.style.setProperty('--accent', s.accent);
+  const btn = document.getElementById('btn-next');
+  btn.style.background = s.accent;
+  btn.style.boxShadow = `0 4px 14px ${s.accent}55`;
+  document.getElementById('steps-container').innerHTML = `
+    <div class="step-number">Étape ${s.num} / ${steps.length}</div>
+    <div class="step-title">${s.title}</div>
+    <div class="step-body">${s.body.replace(/\n/g, '<br>')}</div>
+    ${s.content}`;
+  document.getElementById('step-counter').textContent = `${current + 1} / ${steps.length}`;
+  document.getElementById('btn-prev').style.display = current === 0 ? 'none' : '';
+  document.getElementById('btn-next').textContent = current === steps.length - 1 ? 'Terminer 🎉' : 'Suivant →';
+  document.getElementById('finish-banner').style.display = 'none';
+  document.getElementById('steps-container').style.display = '';
+  document.getElementById('nav-row').style.display = '';
+}
+function goTo(i) { current = i; renderProgress(); renderStep(); }
+function nextStep() {
+  if (current < steps.length - 1) { current++; renderProgress(); renderStep(); }
+  else showFinish();
+}
+function prevStep() { if (current > 0) { current--; renderProgress(); renderStep(); } }
+function showFinish() {
+  document.getElementById('steps-container').style.display = 'none';
+  document.getElementById('nav-row').style.display = 'none';
+  document.getElementById('finish-banner').style.display = 'block';
+  renderProgress();
+}
+function restart() { current = 0; renderProgress(); renderStep(); }
+function checkEmail() {
+  const v = document.getElementById('emailInput').value;
+  const fb = document.getElementById('emailFeedback');
+  if (v.length > 5 && v.includes('@')) { fb.className = 'feedback ok'; fb.textContent = '✓ Super ! Ton adresse semble correcte.'; }
+  else if (v.length > 2) { fb.className = 'feedback ko'; fb.textContent = 'N\'oublie pas d\'inclure @ et le nom de domaine (ex: @ecole.fr)'; }
+  else { fb.className = 'feedback'; }
+}
+
+renderProgress();
+renderStep();
+</script>
+</body>
+</html>
